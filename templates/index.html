@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Predictor</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header -->
+        <header class="text-center py-4 mb-4">
+            <div class="header-content">
+                <i class="fas fa-heartbeat heart-icon"></i>
+                <h1 class="title">Heart Disease Predictor</h1>
+                <p class="subtitle">Advanced AI-powered cardiovascular risk assessment</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+                <div class="card main-card">
+                    <div class="card-body">
+                        <form id="predictionForm">
+                            <div class="row">
+                                <!-- Continuous Features -->
+                                <div class="col-md-6">
+                                    <h5 class="section-title">
+                                        <i class="fas fa-chart-line me-2"></i>
+                                        Continuous Features
+                                    </h5>
+                                    
+                                    <div class="form-group">
+                                        <label for="age" class="form-label">
+                                            <i class="fas fa-calendar-alt me-1"></i>
+                                            Age (years)
+                                        </label>
+                                        <input type="number" class="form-control" id="age" name="age" 
+                                               min="20" max="100" value="50" required>
+                                        <div class="range-info">Range: 20-100 years</div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="trestbps" class="form-label">
+                                            <i class="fas fa-tachometer-alt me-1"></i>
+                                            Resting Blood Pressure (mm Hg)
+                                        </label>
+                                        <input type="number" class="form-control" id="trestbps" name="trestbps" 
+                                               min="80" max="200" value="120" required>
+                                        <div class="range-info">Range: 80-200 mm Hg</div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="chol" class="form-label">
+                                            <i class="fas fa-vial me-1"></i>
+                                            Cholesterol (mg/dl)
+                                        </label>
+                                        <input type="number" class="form-control" id="chol" name="chol" 
+                                               min="100" max="600" value="250" required>
+                                        <div class="range-info">Range: 100-600 mg/dl</div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="thalach" class="form-label">
+                                            <i class="fas fa-heart me-1"></i>
+                                            Max Heart Rate Achieved
+                                        </label>
+                                        <input type="number" class="form-control" id="thalach" name="thalach" 
+                                               min="70" max="220" value="150" required>
+                                        <div class="range-info">Range: 70-220 bpm</div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="oldpeak" class="form-label">
+                                            <i class="fas fa-wave-square me-1"></i>
+                                            ST Depression
+                                        </label>
+                                        <input type="number" class="form-control" id="oldpeak" name="oldpeak" 
+                                               min="0" max="6.2" step="0.1" value="1.0" required>
+                                        <div class="range-info">Range: 0.0-6.2</div>
+                                    </div>
+                                </div>
+
+                                <!-- Categorical Features -->
+                                <div class="col-md-6">
+                                    <h5 class="section-title">
+                                        <i class="fas fa-list-ul me-2"></i>
+                                        Categorical Features
+                                    </h5>
+
+                                    <div class="form-group">
+                                        <label for="sex" class="form-label">
+                                            <i class="fas fa-venus-mars me-1"></i>
+                                            Sex
+                                        </label>
+                                        <select class="form-select" id="sex" name="sex" required>
+                                            <option value="1">Male</option>
+                                            <option value="0">Female</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="cp" class="form-label">
+                                            <i class="fas fa-hand-holding-heart me-1"></i>
+                                            Chest Pain Type
+                                        </label>
+                                        <select class="form-select" id="cp" name="cp" required>
+                                            <option value="0">Typical Angina</option>
+                                            <option value="1">Atypical Angina</option>
+                                            <option value="2">Non-Anginal Pain</option>
+                                            <option value="3">Asymptomatic</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="fbs" class="form-label">
+                                            <i class="fas fa-cube me-1"></i>
+                                            Fasting Blood Sugar > 120 mg/dl
+                                        </label>
+                                        <select class="form-select" id="fbs" name="fbs" required>
+                                            <option value="0">No</option>
+                                            <option value="1">Yes</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="restecg" class="form-label">
+                                            <i class="fas fa-heartbeat me-1"></i>
+                                            Resting ECG Results
+                                        </label>
+                                        <select class="form-select" id="restecg" name="restecg" required>
+                                            <option value="0">Normal</option>
+                                            <option value="1">ST-T Wave Abnormality</option>
+                                            <option value="2">Left Ventricular Hypertrophy</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="exang" class="form-label">
+                                            <i class="fas fa-running me-1"></i>
+                                            Exercise Induced Angina
+                                        </label>
+                                        <select class="form-select" id="exang" name="exang" required>
+                                            <option value="0">No</option>
+                                            <option value="1">Yes</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="slope" class="form-label">
+                                            <i class="fas fa-chart-area me-1"></i>
+                                            Slope of Peak Exercise ST Segment
+                                        </label>
+                                        <select class="form-select" id="slope" name="slope" required>
+                                            <option value="0">Upsloping</option>
+                                            <option value="1">Flat</option>
+                                            <option value="2">Downsloping</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="ca" class="form-label">
+                                            <i class="fas fa-microscope me-1"></i>
+                                            Number of Major Vessels (0-4)
+                                        </label>
+                                        <select class="form-select" id="ca" name="ca" required>
+                                            <option value="0">0</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="thal" class="form-label">
+                                            <i class="fas fa-dna me-1"></i>
+                                            Thalassemia
+                                        </label>
+                                        <select class="form-select" id="thal" name="thal" required>
+                                            <option value="1">Normal</option>
+                                            <option value="2">Fixed Defect</option>
+                                            <option value="3">Reversible Defect</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-predict" id="predictBtn">
+                                    <i class="fas fa-brain me-2"></i>
+                                    <span class="btn-text">Predict Heart Disease Risk</span>
+                                    <div class="spinner-border spinner-border-sm ms-2 d-none" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="card result-card d-none" id="resultCard">
+                    <div class="card-body text-center">
+                        <div id="resultContent"></div>
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="disclaimer mt-4">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Medical Disclaimer:</strong> This tool is for educational purposes only and should not replace professional medical advice. Always consult with a healthcare provider for proper diagnosis and treatment.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
